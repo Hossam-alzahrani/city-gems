@@ -1,0 +1,78 @@
+
+.details-page {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 24px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.details-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.details-image {
+    width: 100%;
+    max-height: 450px;
+    object-fit: cover;
+    display: block;
+}
+
+.details-content {
+    padding: 25px;
+}
+
+.details-content h1 {
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.details-categories {
+    color: var(--accent);
+    margin-bottom: 30px;
+    text-transform: capitalize;
+}
+
+.details-content section {
+    margin-bottom: 25px;
+}
+
+.details-content section h2 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.details-content section p {
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.wiki-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.wiki-link:hover {
+    text-decoration: underline;
+}
+
+.details-error {
+    color: #dc2626;
+    margin-bottom: 20px;
+}
