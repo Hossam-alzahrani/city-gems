@@ -3,6 +3,7 @@ import { useState } from "react";
 import { createUserWithEmailAndPassword } from "firebase/auth";
 import { useNavigate, Link } from "react-router-dom";
 import { auth } from "../firebase";
+import "./AuthPages.css";
 
 function Register() {
   const [email, setEmail] = useState("");
@@ -42,22 +43,29 @@ function Register() {
   }
 
   return (
-    <div>
-      <h1>Register</h1>
-      <form onSubmit={handleSubmit}>
-        <input type="email" placeholder="Email" value={email}
-          onChange={(e) => setEmail(e.target.value)} />
-        <input type="password" placeholder="Password" value={password}
-          onChange={(e) => setPassword(e.target.value)} />
-        <input type="password" placeholder="Confirm password" value={confirmPassword}
-          onChange={(e) => setConfirmPassword(e.target.value)} />
+    <main className="auth-page">
+      <div className="auth-card">
+        <h1>Register</h1>
+        <p className="auth-subtitle">Create an account to save your favorite places.</p>
 
-        {error && <p style={{ color: "red" }}>{error}</p>}
+        <form className="auth-form" onSubmit={handleSubmit}>
+          <input type="email" placeholder="Email" value={email}
+            onChange={(e) => setEmail(e.target.value)} />
+          <input type="password" placeholder="Password" value={password}
+            onChange={(e) => setPassword(e.target.value)} />
+          <input type="password" placeholder="Confirm password" value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)} />
 
-        <button type="submit">Register</button>
-      </form>
-      <p>Already have an account? <Link to="/login">Login</Link></p>
-    </div>
+          {error && <p className="auth-error">{error}</p>}
+
+          <button type="submit" className="auth-submit">Register</button>
+        </form>
+
+        <p className="auth-footer">
+          Already have an account? <Link to="/login">Login</Link>
+        </p>
+      </div>
+    </main>
   );
 }
 

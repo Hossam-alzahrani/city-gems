@@ -1,4 +1,5 @@
 
+import PlaceCard from "../components/PlaceCard.jsx";
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
@@ -219,6 +220,13 @@ function Search() {
                             <option value="">
                                 All Categories
                             </option>
+                            <option value="beaches">
+                                Beaches
+                            </option>
+
+                            <option value="restaurants">
+                                Restaurants
+                            </option>
 
                             <option value="cultural">
                                 Culture
@@ -288,42 +296,16 @@ function Search() {
 
                     <div className="places-grid">
                         {places.map((place, index) => (
-                            <article
-                                className="place-card"
+                            <PlaceCard
                                 key={place.xid || index}
-                            >
-                                <h3>{place.name}</h3>
-
-                                <p>
-                                    {formatCategories(place.kinds)}
-                                </p>
-
-                                {Number.isFinite(
-                                    Number(place.dist)
-                                ) && place.dist != null && (
-                                    <p className="place-distance">
-                                        {(Number(place.dist) / 1000).toFixed(2)} km
-                                        from city center
-                                    </p>
-                                )}
-
-                                {place.xid && (
-                                    <Link
-                                        to={`/place/${encodeURIComponent(place.xid)}`}
-                                        state={{
-                                            cityName,
-                                            city,
-                                            places,
-                                            radius,
-                                            limit,
-                                            category
-                                        }}
-                                        className="details-link"
-                                    >
-                                        View Details →
-                                    </Link>
-                                )}
-                            </article>
+                                place={place}
+                                cityName={cityName}
+                                city={city}
+                                places={places}
+                                radius={radius}
+                                limit={limit}
+                                category={category}
+                            />
                         ))}
                     </div>
                 </section>

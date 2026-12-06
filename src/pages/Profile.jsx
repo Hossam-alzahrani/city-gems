@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { updateProfile } from "firebase/auth";
 import { useAuth } from "../context/AuthContext";
+import "./AuthPages.css";
 
 function Profile() {
   const { user } = useAuth();
@@ -27,19 +28,29 @@ function Profile() {
   }
 
   return (
-    <div>
-      <h1>Profile</h1>
-      <p>Email: {user.email}</p>
-      <p>Name: {user.displayName || "No name yet"}</p>
+    <main className="auth-page">
+      <div className="auth-card">
+        <h1>Profile</h1>
+        <p className="auth-subtitle">Manage your account details.</p>
 
-      <form onSubmit={handleSave}>
-        <input type="text" placeholder="Your name" value={name}
-          onChange={(e) => setName(e.target.value)} />
-        <button type="submit">Save name</button>
-      </form>
+        <div className="profile-info">
+          <p><strong>Email:</strong> {user.email}</p>
+          <p><strong>Name:</strong> {user.displayName || "No name yet"}</p>
+        </div>
 
-      {message && <p>{message}</p>}
-    </div>
+        <form className="auth-form" onSubmit={handleSave}>
+          <input type="text" placeholder="Your name" value={name}
+            onChange={(e) => setName(e.target.value)} />
+          <button type="submit" className="auth-submit">Save name</button>
+        </form>
+
+        {message && (
+          <p className={message === "Name saved!" ? "auth-success" : "auth-error"}>
+            {message}
+          </p>
+        )}
+      </div>
+    </main>
   );
 }
 

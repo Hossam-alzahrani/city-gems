@@ -3,6 +3,7 @@ import { useState } from "react";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { useNavigate, Link } from "react-router-dom";
 import { auth } from "../firebase";
+import "./AuthPages.css";
 
 function Login() {
   const [email, setEmail] = useState("");
@@ -29,20 +30,27 @@ function Login() {
   }
 
   return (
-    <div>
-      <h1>Login</h1>
-      <form onSubmit={handleSubmit}>
-        <input type="email" placeholder="Email" value={email}
-          onChange={(e) => setEmail(e.target.value)} />
-        <input type="password" placeholder="Password" value={password}
-          onChange={(e) => setPassword(e.target.value)} />
+    <main className="auth-page">
+      <div className="auth-card">
+        <h1>Login</h1>
+        <p className="auth-subtitle">Welcome back! Sign in to view your saved gems.</p>
 
-        {error && <p style={{ color: "red" }}>{error}</p>}
+        <form className="auth-form" onSubmit={handleSubmit}>
+          <input type="email" placeholder="Email" value={email}
+            onChange={(e) => setEmail(e.target.value)} />
+          <input type="password" placeholder="Password" value={password}
+            onChange={(e) => setPassword(e.target.value)} />
 
-        <button type="submit">Login</button>
-      </form>
-      <p>Don't have an account? <Link to="/register">Register</Link></p>
-    </div>
+          {error && <p className="auth-error">{error}</p>}
+
+          <button type="submit" className="auth-submit">Login</button>
+        </form>
+
+        <p className="auth-footer">
+          Don't have an account? <Link to="/register">Register</Link>
+        </p>
+      </div>
+    </main>
   );
 }
 
