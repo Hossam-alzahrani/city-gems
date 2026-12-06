@@ -53,3 +53,34 @@ export async function getPlacesByCoordinates(
 export async function getPlaceDetails(xid) {
     return await apiRequest(`xid/${encodeURIComponent(xid)}`);
 }
+export async function getWikipediaImage(wikipediaUrl) {
+    if (!wikipediaUrl) return null;
+
+    try {
+        const articleTitle = decodeURIComponent(
+            wikipediaUrl.split("/wiki/")[1]
+        );
+
+        const url = new URL("https://en.wikipedia.org/w/api.php");
+
+        url.searchParams.set("action", "query");
+        url.searchParams.set("titles", articleTitle);
+        url.searchParams.set("prop", "pageimages");
+        url.searchParams.set("format", "json");
+        url.searchParams.set("pithumbsize", "800");
+        url.searchParams.set("origin", "*");
+
+        const response = await fetch(url);
+
+        if (!response.ok) return null;
+
+        const data = await response.json();
+        const pages = Object.values(data.query.pages);
+
+        return pages[0]?.thumbnail?.source || null;
+
+    } catch (error) {
+        console.error("Wikipedia image error:", error);
+        return null;
+    }
+}

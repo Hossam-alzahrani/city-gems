@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import {
     getCityCoordinates,
     getPlacesByCoordinates,
@@ -8,9 +8,11 @@ import {
 import "./Search.css";
 
 function Search() {
-    const [cityName, setCityName] = useState("");
-    const [city, setCity] = useState(null);
-    const [places, setPlaces] = useState([]);
+    const location = useLocation();
+
+    const [cityName, setCityName] = useState(location.state?.cityName || "");
+    const [city, setCity] = useState(location.state?.city || null);
+    const [places, setPlaces] = useState(location.state?.places || []);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
 
@@ -109,6 +111,7 @@ function Search() {
                                 {place.xid && (
                                     <Link
                                         to={`/place/${encodeURIComponent(place.xid)}`}
+                                        state={{ cityName, city, places }}
                                         className="details-link"
                                     >
                                         View Details →

@@ -1,11 +1,12 @@
 
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
-import { getPlaceDetails } from "../api";
+import { Link, useParams, useLocation } from "react-router-dom";
+import { getPlaceDetails, getWikipediaImage } from "../api";
 import "./PlaceDetails.css";
 
 function PlaceDetails() {
     const { id } = useParams();
+    const location = useLocation();
 
     const [place, setPlace] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -19,7 +20,20 @@ function PlaceDetails() {
 
                 const data = await getPlaceDetails(id);
 
+                // Prioritize Wikipedia images over OpenTripMap images
+                if (data.wikipedia) {
+                    const wikipediaImage = await getWikipediaImage(data.wikipedia);
+
+                    if (wikipediaImage) {
+                        data.preview = {
+                            source: wikipediaImage
+                        };
+                    }
+                }
+
                 setPlace(data);
+                console.log("OpenTripMap place details:", data);
+
             } catch (err) {
                 setError(err.message || "Failed to load place details.");
             } finally {
@@ -45,7 +59,9 @@ function PlaceDetails() {
                     {error || "Place not found."}
                 </p>
 
-                <Link to="/search">Back to Search</Link>
+                <Link to="/search" state={location.state}>
+                    Back to Search
+                </Link>
             </main>
         );
     }
@@ -67,7 +83,11 @@ function PlaceDetails() {
 
     return (
         <main className="details-page">
-            <Link to="/search" className="back-link">
+            <Link
+                to="/search"
+                state={location.state}
+                className="back-link"
+            >
                 ← Back to Search
             </Link>
 
