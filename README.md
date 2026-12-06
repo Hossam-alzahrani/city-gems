@@ -75,8 +75,3 @@ To run the project locally, you need to set up your OpenTripMap API key:
 ```bash
 npm run build
 ```
-
-## Team Contributions
-
-- **Rami Faisal Saleh:** Reusable `PlaceCard` component, per-user `localStorage` save/remove functionality, `SavedPlaces` page, `Home` landing page, additional search categories (`beaches` & `restaurants`), responsive UI styling across pages, GitHub Actions deployment workflow, and `README.md`.
-- **Hossam Alzahrani & Team:** Repository setup, Firebase Authentication (`Login`, `Register`, `Profile`, `ProtectedRoute`), `Search` page and OpenTripMap integration, and `PlaceDetails` with Wikimedia/Wikidata/OpenStreetMap enrichment.
