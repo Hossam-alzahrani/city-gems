@@ -21,5 +21,5 @@ To run the project locally, you need to set up your OpenTripMap API key:
 
 1. **Create a `.env` file**
    In the root directory of the project (next to `package.json`), copy `.env.example` and rename the copy to `.env`:
-   ```bash
-2. **replace the Api key placeholder with your own OpenTripMap api key from https://dev.opentripmap.org/account/settings
+2. **replace the Api key**
+    replace the placeholder with your own OpenTripMap api key from https://dev.opentripmap.org/account/settings
