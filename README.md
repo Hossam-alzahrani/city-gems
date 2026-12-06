@@ -13,7 +13,7 @@ A web application for discovering cultural landmarks, historical sites, beaches,
 ![Search Page](./screenshots/search.png)
 
 ### Attraction Details
-![Place Details Page](./screenshots/details.jpg)
+![Place Details Page](./screenshots/details.png)
 
 ### Saved Places
 ![Saved Places Page](./screenshots/saved.png)
